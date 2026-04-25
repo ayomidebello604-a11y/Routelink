@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteLink - Book Verified Buses</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Load saved theme immediately before page render
+        const savedTheme = localStorage.getItem('routelink-theme');
+        if (savedTheme === 'dark-mode') {
+            document.documentElement.style.colorScheme = 'dark';
+        } else {
+            document.documentElement.style.colorScheme = 'light';
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="light-streak"></div>
+    <div class="light-streak"></div>
+    <div class="light-streak"></div>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-bus"></i>
+            <h2><span id="route">Route</span>Link</h2>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+            <a href="#">Home</a>
+            <a href="admin.html">Admin</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About Us</a>
+            <a href="#" class="login" id="openLogin">Login</a>
+            <a href="#" class="btn-register" id="openRegister">Register</a>
+        </nav>
+        <div class="nav-controls">
+            <button class="hamburger" id="hamburger" title="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="hero fade-in">
+        <h1 class="fade-in-down">Travel Smart.<br><span style="color:var(--primary-orange)">Travel Easy.</span></h1>
+        <p class="fade-in-up">Book verified buses across Nigeria. Secure, reliable, and instant — from your phone.</p>
+        <div class="booking-card fade-in-up" style="animation-delay: 0.2s;">
+            <div class="input-group">
+                <label><i class="fas fa-location-dot" style="margin-right:5px;opacity:0.6"></i>From</label>
+                <select>
+                    <option value="">City or Terminal</option>
+                    <option>IBADAN</option>
+                    <option>MINNA</option>
+                    <option>ILORIN</option>
+                    <option>LAGOS</option>
+                    <option>ABUJA</option>
+                    <option>PORT HARCOURT</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-location-arrow" style="margin-right:5px;opacity:0.6"></i>To</label>
+                <select>
+                    <option value="">City or Terminal</option>
+                    <option>IBADAN</option>
+                    <option>MINNA</option>
+                    <option>ILORIN</option>
+                    <option>LAGOS</option>
+                    <option>ABUJA</option>
+                    <option>PORT HARCOURT</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-calendar" style="margin-right:5px;opacity:0.6"></i>Date</label>
+                <input type="date">
+            </div>
+            <button class="btn-search" onclick="openModal(loginModal)"><i class="fas fa-magnifying-glass" style="margin-right:8px;"></i> 
+                 Search</button>
+        </div>
+    </main>
+
+    <section class="how-it-works scroll-reveal" id="how-it-works">
+        <h2 class="fade-in-down">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step-card fade-in-up" style="animation-delay: 0.1s;">
+                <div class="step-number">01</div>
+                <div class="step-icon"><i class="fas fa-magnifying-glass"></i></div>
+                <h3>Search Trips</h3>
+                <p>Enter your departure city, destination, and travel date to find the best buses for your route.</p>
+            </div>
+            <div class="step-card fade-in-up" style="animation-delay: 0.2s;">
+                <div class="step-number">02</div>
+                <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Book & Pay</h3>
+                <p>Instant booking with 100% secure online payment. Your seat is confirmed immediately.</p>
+            </div>
+            <div class="step-card fade-in-up" style="animation-delay: 0.3s;">
+                <div class="step-number">03</div>
+                <div class="step-icon"><i class="fas fa-ticket"></i></div>
+                <h3>Receive E-Ticket</h3>
+                <p>Get your digital ticket instantly via email. Show it at the terminal and you're good to go.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-bar scroll-reveal">
+        <h3 class="fade-in-down">Why Choose RouteLink</h3>
+        <div class="features-container">
+            <div class="feature-item fade-in-left" style="animation-delay: 0.1s;">
+                <span class="feat-icon"><i class="fas fa-shield"></i></span>
+                <div class="feat-text">
+                    <strong>Secure Payment</strong>
+                    <p>Bank-grade encryption on every transaction</p>
+                </div>
+            </div>
+            <div class="feature-item fade-in-up" style="animation-delay: 0.2s;">
+                <span class="feat-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="feat-text">
+                    <strong>Verified Operators</strong>
+                    <p>Every bus company is screened and approved</p>
+                </div>
+            </div>
+            <div class="feature-item fade-in-right" style="animation-delay: 0.3s;">
+                <span class="feat-icon"><i class="fas fa-file-contract"></i></span>
+                <div class="feat-text">
+                    <strong>Instant Receipt</strong>
+                    <p>E-ticket delivered to your inbox in seconds</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section scroll-reveal">
+        <h2 class="fade-in-down">RouteLink by Numbers</h2>
+        <div class="stats-container">
+            <div class="stat-item fade-in-up" style="animation-delay: 0.1s;">
+                <div class="stat-image">
+                    <img src="images/IMG-20260307-WA0033.jpg" alt="Trips completed">
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number">100K+</h3>
+                    <p class="stat-label">Trips Completed</p>
+                    <p class="stat-description">Thousands of satisfied travelers rely on RouteLink every month</p>
+                </div>
+            </div>
+            <div class="stat-item fade-in-up" style="animation-delay: 0.2s;">
+                <div class="stat-image">
+                    <img src="images/IMG-20260307-WA0034.jpg" alt="Happy customers">
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number">500+</h3>
+                    <p class="stat-label">Active Customers</p>
+                    <p class="stat-description">A growing community of travelers who trust us daily</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="about">
+        <section class="about-section scroll-reveal">
+            <h2 class="fade-in-down">About RouteLink</h2>
+            <div class="about-grid">
+                <div class="about-card fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="about-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Safe & Secure</h3>
+                    <p>Travel with confidence knowing your bookings are secure. We verify all operators and ensure safe,
+                        reliable bus services for every journey.</p>
+                </div>
+                <div class="about-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="about-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Easy Booking</h3>
+                    <p>Book your buses in seconds with our simple and intuitive platform. Get instant confirmations and
+                        e-tickets right to your email.</p>
+                </div>
+                <div class="about-card fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="about-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated customer support team is always ready to help. Get assistance anytime, anywhere for
+                        a smooth travel experience.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+  <hr>
+    <footer class="main-footer">
+            <div id="pefi">
+                <div>
+       <h2>GET IN TOUCH</h2>
+         <p><strong>📞 Phone:</strong> +234 705 840 3330</p>
+<p><strong>📧 Email:</strong> Routelink@gmail.com</p>
+<p><strong>⏰ Business Hours:</strong> Mon - Fri: 9:00 AM - 6:00 PM</p>
+                </div>
+                <p style="margin-top: 20px;"><strong>Follow Us On Social Media</strong></p>
+                <div class="social">
+                    <a href="https://wa.me/2348135898798" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="" target="_blank" aria-label="Facebook" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="" target="_blank" aria-label="Twitter" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="" target="_blank" aria-label="Instagram" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-content">
+                <nav class="footer-nav">
+                    <a href="#">Home</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#about">About Us</a>
+                    <a href="#" id="footerLogin">Login</a>
+                </nav>
+                <p>&copy; 2026 RouteLink. All rights reserved.</p>
+            </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="loginModal">&times;</span>
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-role="traveller">Traveller</button>
+                <button class="modal-tab" data-role="organizer">Organizer</button>
+            </div>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to your RouteLink account</p>
+            </div>
+            <form id="loginForm">
+                <input type="hidden" name="login-role" value="traveller">
+                <div class="role-section traveller-section" data-role="traveller">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="role-section organizer-section hidden" data-role="organizer">
+                    <div class="input-group">
+                        <label>Company Email</label>
+                        <input type="email" id="org-email" placeholder="company@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="org-password" placeholder="••••••••">
+                    </div>
+                    <div class="input-group">
+                        <label>Company Name</label>
+                        <input type="text" id="org-company" placeholder="Your Company Name">
+                    </div>
+                    <div class="input-group">
+                        <label>License / Registration Number</label>
+                        <input type="text" id="org-license" placeholder="License number">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#" class="toggle-register">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-btn">
+<span class="close-btn" data-modal="registerModal">&times;</span>
+<div class="modal-tabs">
+    <button class="modal-tab active" data-role="traveller">Traveller</button>
+    <button class="modal-tab" data-role="organizer">Organizer</button>
+</div>
+            </div>
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <p>Join RouteLink today</p>
+            </div>
+            <form id="registerForm">
+                <input type="hidden" name="reg-role" value="traveller">
+                <div class="role-section traveller-section" data-role="traveller">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullname" placeholder="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="reg-email" placeholder="email@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" placeholder="••••••••">
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="••••••••">
+                    </div>
+                </div>
+                <div class="role-section organizer-section hidden" data-role="organizer">
+                    <div class="input-group">
+                        <label>Company Name</label>
+                        <input type="text" id="org-company-name" placeholder="Your Company Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Person</label>
+                        <input type="text" id="org-contact-person" placeholder="Full Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Company Email</label>
+                        <input type="email" id="org-company-email" placeholder="company@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="org-phone" placeholder="+234 (0)123 456 7890">
+                    </div>
+                    <div class="input-group">
+                        <label>License / Registration Number</label>
+                        <input type="text" id="org-license-number" placeholder="License number">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="org-reg-password" placeholder="••••••••">
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="org-confirm-password" placeholder="••••••••">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            <p class="modal-footer">Already have an account? <a href="#" class="toggle-login">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { hamburger.classList.remove('active'); navMenu.classList.remove('active'); }));
+
+        // Modals
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        document.getElementById('openLogin').addEventListener('click', e => { e.preventDefault(); openModal('loginModal'); });
+        document.getElementById('openRegister').addEventListener('click', e => { e.preventDefault(); openModal('registerModal'); });
+        document.getElementById('footerLogin').addEventListener('click', e => { e.preventDefault(); openModal('loginModal'); });
+        document.querySelectorAll('.close-btn').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.modal)));
+        document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) closeModal(modal.id); }));
+        document.querySelectorAll('.toggle-register').forEach(a => a.addEventListener('click', e => { e.preventDefault(); closeModal('loginModal'); openModal('registerModal'); }));
+        document.querySelectorAll('.toggle-login').forEach(a => a.addEventListener('click', e => { e.preventDefault(); closeModal('registerModal'); openModal('loginModal'); }));
+
+        // Modal Tabs
+        document.querySelectorAll('.modal-tabs').forEach(tabGroup => {
+            tabGroup.querySelectorAll('.modal-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const role = tab.dataset.role;
+                    const form = tabGroup.closest('.modal-content').querySelector('form');
+                    tabGroup.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    tabGroup.closest('.modal-content').querySelectorAll('.role-section').forEach(s => s.classList.toggle('hidden', s.dataset.role !== role));
+                    
+                    // Update hidden role input
+                    if (form) {
+                        const roleInput = form.querySelector('input[name="login-role"], input[name="reg-role"]');
+                        if (roleInput) roleInput.value = role;
+                    }
+                });
+            });
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-down, .fade-in-left, .fade-in-right, .scroll-reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.hero .fade-in, .hero .fade-in-down, .hero .fade-in-up').forEach(el => el.classList.add('in-view'));
+    </script>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

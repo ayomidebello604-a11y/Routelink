@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - RouteLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="booking.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Load saved theme immediately before page render
+        const savedTheme = localStorage.getItem('routelink-theme');
+        if (savedTheme === 'light-mode') {
+            document.documentElement.style.colorScheme = 'light';
+        }
+    </script>
+</head>
+
+<body class="dark-mode">
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary-orange);">
+                <i class="fas fa-bus"></i>
+                <span>RouteLink</span>
+            </a>
+        </div>
+        <button class="btn-back" onclick="window.location.href='index.html'" style="margin-left: auto;">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+            <i class="fas fa-sun"></i>
+        </button>
+    </header>
+
+    <div class="booking-container">
+
+        <div class="booking-content">
+            <div class="booking-column">
+                <!-- Trip Details Section -->
+                <section class="trip-details-section">
+                    <h2>Trip Details</h2>
+                    <div class="trip-details-card">
+                        <div class="detail-item">
+                            <label>Route</label>
+                            <p id="trip-route">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Departure Time</label>
+                            <p id="trip-time">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Price per Seat</label>
+                            <p id="trip-price">-</p>
+                        </div>
+                        <div class="detail-item">
+                            <label>Number of Seats</label>
+                            <div class="seat-selector">
+                                <button class="seat-btn" id="decrease-seats">-</button>
+                                <input type="number" id="seat-count" value="1" min="1" max="10" readonly>
+                                <button class="seat-btn" id="increase-seats">+</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="detail-item total-price">
+                            <label>Total Amount</label>
+                            <p id="total-amount">₦0</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="booking-column">
+                <!-- Passenger Information Section -->
+                <section class="passenger-section">
+                    <h2>Passenger Information</h2>
+                    <form id="passengerForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="passenger-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="passenger-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="passenger-phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Seat Preference</label>
+                            <select id="seat-preference" required>
+                                <option value="">Select seat preference</option>
+                                <option value="window">Window Seat</option>
+                                <option value="aisle">Aisle Seat</option>
+                                <option value="any">Any Seat</option>
+                            </select>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Payment Section -->
+                <section class="payment-section">
+                    <h2>Payment Method</h2>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span class="payment-label">
+                                <i class="fas fa-credit-card"></i>
+                                Credit/Debit Card
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="bank">
+                            <span class="payment-label">
+                                <i class="fas fa-university"></i>
+                                Bank Transfer
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="mobile">
+                            <span class="payment-label">
+                                <i class="fas fa-mobile-alt"></i>
+                                Mobile Money
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Card Payment Form (placeholder) -->
+                    <div id="cardPayment" class="payment-form">
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Form (placeholder) -->
+                    <div id="bankPayment" class="payment-form" style="display: none;">
+                        <div class="info-box">
+                            <p><strong>Bank Details:</strong></p>
+                            <p>Bank Name: RouteLink Bank</p>
+                            <p>Account Number: 1234567890</p>
+                            <p>Account Name: RouteLink Travels</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Money Form (placeholder) -->
+                    <div id="mobilePayment" class="payment-form" style="display: none;">
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="tel" placeholder="Enter your mobile money number">
+                        </div>
+                        <div class="info-box">
+                            <p>You will receive a payment prompt on your phone.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Confirm Booking Button -->
+                <div class="booking-actions">
+                    <button class="btn-cancel" onclick="goBack()">Cancel</button>
+                    <button id="confirm-booking-btn" class="btn-confirm">Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script src="booking-script.js"></script>
+</body>
+
+</html>

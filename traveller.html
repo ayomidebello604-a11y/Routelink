@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveler Dashboard - RouteLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="traveller.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Load saved theme immediately before page render
+        const savedTheme = localStorage.getItem('routelink-theme');
+        if (savedTheme === 'light-mode') {
+            document.documentElement.style.colorScheme = 'light';
+        }
+    </script>
+</head>
+
+<body class="dark-mode">
+    <div class="desktop-container">
+        <header class="dash-header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-bus"></i> <h1><span color:black>Route</span>Link</h1>
+                </div><h3 id="greetings"></h3>
+                
+                <div class="header-right">
+                    <input type="text" class="search-box" placeholder="Search for bus trips...">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="nav-item active" data-label="Dashboard"><i class="fas fa-home"></i><span>Dashboard</span></div>
+                    <div class="nav-item" data-label="My Trips"><i class="fas fa-list"></i><span>My Trips</span></div>
+                    <div class="nav-item" data-label="My Bookings"><i class="fas fa-ticket"></i><span>My Bookings</span></div>
+                    <div class="nav-item" data-label="Payment Methods"><i class="fas fa-credit-card"></i><span>Payment Methods</span></div>
+                    <div class="nav-item" data-label="Settings"><i class="fas fa-cog"></i><span>Settings</span></div>
+                    <div class="nav-item" data-label="Profile"><i class="fas fa-user-circle"></i><span>Profile</span></div>
+                </nav>
+            </aside>
+
+            <section class="trips-section">
+            <h3 id="section-title">Available Trips</h3>
+
+            <div id="trips-container" class="trips-grid">
+                <!-- Trips will be rendered by traveller-script.js from organizer uploads -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="profileModal">&times;</span>
+            <div class="modal-header">
+                <h2>User Profile</h2>
+            </div>
+            <div class="profile-info">
+                <div class="profile-avatar-large"><i class="fas fa-user-circle"></i></div>
+                <div class="info-group">
+                    <label>Full Name</label>
+                    <p id="profile-name">Not set</p>
+                </div>
+                <div class="info-group">
+                    <label>Email Address</label>
+                    <p id="profile-email">Not set</p>
+                </div>
+                <div class="info-group">
+                    <label>Member Since</label>
+                    <p id="profile-date">Not set</p>
+                </div>
+                <button class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script src="traveller-script.js"></script>
+</body>
+
+</html>
